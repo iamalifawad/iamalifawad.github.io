@@ -240,22 +240,21 @@ body{
     margin-bottom:28px;
   }
   .panel-title{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em}
-  .panel-status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
-  .panel-status:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--signal-500)}
 
-  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .promo{display:none}
 
   .btn{
     justify-content:flex-start;
     height:auto;
-    gap:13px;
-    padding:15px 16px;
+    min-width:0;
+    gap:12px;
+    padding:15px 14px;
     border-radius:13px;
     background:var(--raised);
     font-family:var(--body);
     font-weight:600;
-    font-size:14px;
+    font-size:13.5px;
     white-space:nowrap;
   }
   .btn .ico-wrap{
@@ -268,9 +267,7 @@ body{
   .btn--linkedin .ico-wrap{background:#E6F0FA;color:#0A66C2}
   .btn--x .ico-wrap{background:#20352B;color:#FDFDFD}
   .btn--instagram .ico-wrap{background:linear-gradient(135deg,#feda75 0%,#fa7e1e 24%,#d62976 58%,#962fbf 82%,#4f5bd5 100%);color:#fff}
-  .btn--whatsapp{grid-column:1/-1}
   .btn--whatsapp .ico-wrap{background:#E5F8EC;color:#25D366}
-  .btn--email{grid-column:1/-1}
   .btn--email .ico-wrap{background:rgba(216,242,54,.14);color:var(--signal-500)}
 
   .btn--primary{
@@ -340,7 +337,6 @@ body{
   <section class="panel" style="--i:0">
     <header class="panel-top">
       <span class="panel-title">Let’s connect</span>
-      <span class="panel-status">Usually replies on WhatsApp</span>
     </header>
     <nav class="links" aria-label="Links">
     <a class="btn btn--primary" style="--i:1" href="https://booking.alifawad.com" rel="noopener">
@@ -374,7 +370,7 @@ body{
     </a>
     <a class="btn btn--email" style="--i:8" href="mailto:hello@alifawad.com">
       <span class="ico-wrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-      <span class="link-label">hello@alifawad.com</span>
+      <span class="link-label">Email me</span>
     </a>
     </nav>
     <p class="foot" style="--i:9">
