@@ -272,8 +272,8 @@ body{
   .btn--instagram .ico-wrap{background:linear-gradient(135deg,#feda75 0%,#fa7e1e 24%,#d62976 58%,#962fbf 82%,#4f5bd5 100%);color:#fff}
   .btn--whatsapp .ico-wrap{background:#E5F8EC;color:#25D366}
   .btn--email .ico-wrap{background:#FFFFFF}
-  .btn--email .ico-m{display:none}
-  .btn--email .ico-d{display:inline-flex;align-items:center}
+  .ico-wrap .ico-m{display:none}
+  .ico-wrap .ico-d{display:inline-flex;align-items:center;justify-content:center}
 
   .btn--primary{
     grid-column:1/-1;
@@ -290,8 +290,8 @@ body{
     font-size:16px;
     box-shadow:0 12px 32px rgba(216,242,54,.12);
   }
-  .btn--primary .ico-wrap{width:44px;height:44px;border-radius:13px;background:rgba(0,51,24,.10);color:#003318}
-  .btn--primary .ico{width:23px;height:23px}
+  .btn--primary .ico-wrap{width:44px;height:44px;border-radius:12px;background:#FFFFFF;color:#003318;overflow:hidden}
+  .btn--primary .apple-cal{width:44px;height:44px;display:block}
   .btn-copy{display:flex;flex-direction:column;line-height:1.25;text-align:left}
   .btn-sub{
     display:block;
@@ -345,7 +345,7 @@ body{
     </header>
     <nav class="links" aria-label="Links">
     <a class="btn btn--primary" style="--i:1" href="https://booking.alifawad.com" rel="noopener">
-      <span class="ico-wrap"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></span>
+      <span class="ico-wrap"><span class="ico-m"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></span><span class="ico-d"><svg class="ico apple-cal" viewBox="0 0 64 64" aria-hidden="true"><text class="ac-w" x="32" y="25" text-anchor="middle" font-family="-apple-system,'SF Pro Display','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#FF3B30" letter-spacing=".6">TUE</text><text class="ac-d" x="32" y="55" text-anchor="middle" font-family="-apple-system,'SF Pro Display','Helvetica Neue',Arial,sans-serif" font-size="34" font-weight="500" fill="#1C1C1E">22</text></svg></span></span>
       <span class="btn-copy">
         <span class="link-label">Book your AI consultation</span>
         <small class="btn-sub">90% off for a limited time</small>
@@ -502,6 +502,16 @@ body{
     }
     requestAnimationFrame(frame);
   }
+
+  /* Apple Calendar icon shows today's weekday and date */
+  (function () {
+    var wk = ["SUN","MON","TUE","WED","THU","FRI","SAT"], d = new Date();
+    document.querySelectorAll(".apple-cal").forEach(function (svg) {
+      var w = svg.querySelector(".ac-w"), n = svg.querySelector(".ac-d");
+      if (w) w.textContent = wk[d.getDay()];
+      if (n) n.textContent = String(d.getDate());
+    });
+  })();
 
   document.querySelectorAll(".btn").forEach(function (btn) {
     btn.addEventListener("click", function (ev) {
