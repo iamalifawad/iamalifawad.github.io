@@ -95,7 +95,8 @@ body{
 }
 .intro h1 em{font-style:normal}
 .eyebrow,.btn-sub,.go,.panel-top{display:none}
-.lead{margin:0;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.d-br{display:none}
+.lead{margin:0;font-size:15.5px;line-height:1.55;color:rgba(253,253,253,.72)}
 .ico-wrap .ico-d{display:none}
 .ico-wrap .ico-m{display:inline-flex;align-items:center}
 
@@ -224,10 +225,11 @@ body{
     max-width:680px;
     margin:0 0 24px;
   }
-  .intro h1 em{color:var(--signal-500)}
+  .d-br{display:inline}
+  .intro h1 em{color:var(--signal-500);white-space:nowrap}
   .lead{
     display:block;
-    font-size:18px;line-height:1.65;color:var(--muted);
+    font-size:18px;line-height:1.65;color:rgba(253,253,253,.72);
     max-width:520px;margin:0;
   }
 
@@ -385,7 +387,7 @@ body{
       <span class="lock__name">Ali Fawad<i>.</i></span>
     </div>
     <div class="eyebrow">Hey, I am Ali Fawad Raza...</div>
-    <h1>I build the system your <em>business runs on.</em></h1>
+    <h1>I build the<br class="d-br"> system your<br class="d-br"> <em>business runs on.</em></h1>
     <p class="lead">Custom SaaS, CRMs and AI workflows for teams ready to replace scattered tools with one system that fits.</p>
   </section>
 
